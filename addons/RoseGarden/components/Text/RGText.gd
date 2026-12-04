@@ -61,7 +61,7 @@ func set_text(new_text:String):
 	text = new_text
 	_update()
 	return OK
-	
+
 func get_text():
 	return text
 
@@ -114,6 +114,7 @@ func _update():
 			label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		"Fill":
 			label.vertical_alignment = VERTICAL_ALIGNMENT_FILL
+	label.position = Vector2.ZERO
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():

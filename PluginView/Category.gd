@@ -6,3 +6,8 @@ func add_plugin(id:String):
 	container.add_child(plugin)
 	await get_tree().process_frame
 	plugin.setup(id)
+	plugin = null
+
+func refresh():
+	for child in container.get_children():
+		child.setup(child.id)

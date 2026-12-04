@@ -13,26 +13,41 @@ extends Control
 var id
 
 func setup(new_id:String):
+	StoreManager.plugin_downloaded.connect(_plugin_downloaded)
+	StoreManager.plugin_download_failed.connect(_plugin_download_failed)
 	id = new_id
 	display_name.set_text(StoreManager.get_plugin_name(id))
 	description.set_text(StoreManager.get_plugin_description(id))
 	author.set_text(StoreManager.get_plugin_author(id))
 	if int(StoreManager.get_download_url(id)) == ERR_UNAVAILABLE:
 		install.disabled = true
+		install.set_color("Purple")
 		install.text = "Unavailable"
 		install.tooltip_display_text = "This plugin is incompatible with this version of Tasker."
 	elif PluginManager.is_plugin_available(id):
+		install.disabled = false
 		install.set_color("Gray",true)
 		install.set_text("Uninstall")
 		install.tooltip_display_text = "Uninstall "+StoreManager.get_plugin_name(id)+"."
 	else:
 		install.disabled = false
 		install.text = "Install"
+		install.set_color("Purple")
 		install.tooltip_display_text = "Install "+StoreManager.get_plugin_name(id)+" from the store."
 
 
 func _on_install_pressed() -> void:
-	pass
+	if PluginManager.is_plugin_available(id):
+		var err = PluginManager.delete_plugin(id)
+		if err != OK:
+			RoseGarden.create_toast("Deletion failed","Red")
+		else:
+			RoseGarden.create_toast("Plugin deleted","Red")
+		StoreManager.refresh()
+	else:
+		install.set_disabled(true)
+		install.set_text("Installing...")
+		StoreManager.install_plugin(id)
 
 func _on_info_mouse_entered() -> void:
 	info.modulate = Color("ffffffff")
@@ -58,3 +73,21 @@ func _on_install_hovered() -> void:
 func _on_install_de_hovered() -> void:
 	if PluginManager.is_plugin_available(id):
 		install.set_color("Gray")
+
+func _plugin_downloaded(plugin_id:String):
+	if plugin_id != id:
+		return
+	
+	install.disabled = false
+	install.set_color("Gray",true)
+	install.set_text("Uninstall")
+	install.tooltip_display_text = "Uninstall "+StoreManager.get_plugin_name(id)+"."
+	
+func _plugin_download_failed(plugin_id:String):
+	if plugin_id != id:
+		return
+	
+	install.disabled = false
+	install.text = "Install"
+	install.set_color("Purple")
+	install.tooltip_display_text = "Install "+StoreManager.get_plugin_name(id)+" from the store."

@@ -1,15 +1,15 @@
 extends ScrollContainer
 
 @onready var container: HBoxContainer = $"Event Container"
-@onready var selection: RGSegmentControlIcon = $"../../../EventSelection"
-@onready var blur_anim: AnimationPlayer = $"../../../AnimationPlayer"
-@onready var viewport: SubViewportContainer = $"../.."
-
+@onready var selection: RGSegmentControlIcon = $"../EventSelection"
 
 const ID = "core.event_manager"
+
 var events:Dictionary = {}
 var event_icons:Dictionary = {}
 var event_nodes:Dictionary = {}
+
+var do_anim := false
 
 func add_event(event_id:String,event_scene:Resource,event_icon:Texture2D):
 	if events.has(event_id):
@@ -55,29 +55,24 @@ func _ready() -> void:
 
 func _update():
 	if events.size() == 0:
-		visible = false
-		viewport.hide()
+		hide()
 		selection.visible = false
 	elif events.size() == 1:
-		visible = true
-		viewport.show()
+		show()
 		selection.visible = false
 	else:
 		selection.visible = true
+
 
 func _on_event_selected(item_name: String) -> void:
 	if container.get_child_count() == 1:
 		return
 	create_tween().tween_property(self,"scroll_horizontal",event_nodes[item_name].position.x,0.2*int(!RoseGarden.Accessibility.disableAnimations)).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
-	if event_nodes[item_name].position.x > scroll_horizontal:
-		blur_anim.play("right")
-	else:
-		blur_anim.play("left")
 
 func _process(_delta: float) -> void:
 	if Main.get_current_view() != "mainview":
 		return
-
+	
 	if Input.is_action_just_pressed("event_next") and events.size()>scroll_horizontal/size.x:
 		selection.select_next()
 	if Input.is_action_just_pressed("event_prev")and scroll_horizontal!=0:

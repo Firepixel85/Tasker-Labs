@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://b7h0k2h2qwlqv" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="2_wqxkm"]
 [ext_resource type="PackedScene" uid="uid://cmdymajcng2jt" path="res://addons/RoseGarden/components/Text/RGText.tscn" id="3_n4n60"]
 [ext_resource type="Script" uid="uid://42q26kkk8xi3" path="res://PluginView/Category.gd" id="4_s3a17"]
-[ext_resource type="PackedScene" uid="uid://dmb3nj2uuoyyx" path="res://PluginView/Plugin/PluginExplore.tscn" id="6_s3a17"]
 
 [sub_resource type="Resource" id="Resource_b47fu"]
 script = ExtResource("2_wqxkm")
@@ -35,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
 script = ExtResource("1_u1j6t")
-speed = 1200.0
+speed = 1300.0
 wheel_scroll_damper = SubResource("Resource_b47fu")
 dragging_scroll_damper = SubResource("Resource_s3a17")
 metadata/_custom_type_script = "uid://bgqglerkcylxx"
@@ -87,26 +86,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Control" parent="SmoothScrollContainer/VBoxContainer/Time Management/HFlowContainer" unique_id=826832991 instance=ExtResource("6_s3a17")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Control2" parent="SmoothScrollContainer/VBoxContainer/Time Management/HFlowContainer" unique_id=284399614 instance=ExtResource("6_s3a17")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Control3" parent="SmoothScrollContainer/VBoxContainer/Time Management/HFlowContainer" unique_id=557444859 instance=ExtResource("6_s3a17")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Control4" parent="SmoothScrollContainer/VBoxContainer/Time Management/HFlowContainer" unique_id=173150588 instance=ExtResource("6_s3a17")]
-layout_mode = 2
-mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="QOL" type="VBoxContainer" parent="SmoothScrollContainer/VBoxContainer" unique_id=550362629]

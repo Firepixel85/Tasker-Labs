@@ -286,6 +286,7 @@ class Updates:
 		popup.set_description("Tasker is now ready to update. If you have unsaved progress, close this popup, save your work and click on the update event on the bottom left of your screen. Otherwise, click on 'Update Now' to start the update process. Tasker will automatically close and a helper app will open.")
 		popup.add_action(empty,"Not Now",[],"Gray")
 		popup.add_action(_open_helper,"Update Now",[],Settings.get_option_value("core.appearance/accent_color"))
+		popup.hide_close_button()
 		if Popups.is_popup_active():
 			Popups.clear_popup()
 			await Popups.popup_cleared

@@ -30,7 +30,6 @@ offset_right = 512.0
 offset_bottom = 265.0
 grow_horizontal = 1
 grow_vertical = 1
-focus_mode = 1
 padding = "16"
 margin_number = 18
 
@@ -146,7 +145,7 @@ theme_override_constants/separation = 16
 alignment = 2
 
 [node name="Uninstall" parent="RGContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1426858299 instance=ExtResource("8_0w7ew")]
-custom_minimum_size = Vector2(223, 60)
+custom_minimum_size = Vector2(215, 60)
 layout_mode = 2
 text = "Uninstall"
 

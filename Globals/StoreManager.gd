@@ -4,6 +4,9 @@ const ID = "core.store_manager"
 const PLUGIN_LIST_URL = "https://raw.githubusercontent.com/Rosepen-Studios/tasker-Plugin-Store/main/plugin_list.json"
 var plugin_list:Dictionary = {}
 
+signal plugin_downloaded(plugin_id:String)
+signal plugin_download_failed(plugin_id:String)
+signal do_refresh()
 
 func _load_plugin_list():
 	Debug.log("Loading plugin list from remote repo...",ID)
@@ -111,3 +114,167 @@ func version_compatible(version:String):
 	if int(target_minor_version) > int(current_minor_version):
 		return false
 	return true
+
+func install_plugin(plugin_id:String):
+	#Get plugin.zip file from store
+	var download_url = get_download_url(plugin_id)
+	if int(download_url) == ERR_UNAVAILABLE:
+		Debug.warn("A process attempted to install a plugin that has no compatible versions. Plugin ID: "+plugin_id,ID)
+		return ERR_UNAVAILABLE
+	Debug.log("Downloading plugin "+plugin_id+" from "+download_url,ID)
+	var http = HTTPRequest.new()
+	add_child(http)
+	var headers
+	if Network.GitHubAuth.is_authorized():
+		headers = [
+			"User-Agent: Tasker",
+			"Authorization: Bearer %s" % Network.GitHubAuth.get_access_token(),
+			"Accept: application/vnd.github+json",
+			"X-GitHub-Api-Version: 2022-11-28"
+		]
+	else:
+		headers = ["User-Agent: Tasker"]
+	http.set_download_file("user://temp_plugin.zip")
+	http.request(download_url,headers)
+	var response = await http.request_completed
+	var code = response[1]
+
+	#Check if the download succeeded
+	if code == 404:
+		Debug.error("Plugin not found at URL: "+download_url,ID)
+		RoseGarden.create_toast("Download failed (404)","Red")
+		NotificationManager.queue_notification(
+			"Plugin download failed",
+			"Plugin not found at URL: "+download_url+" (404)",
+			true,
+			null,
+			[],
+			0.0
+		)
+		plugin_download_failed.emit(plugin_id)
+		return ERR_FILE_NOT_FOUND
+	elif code == 403:
+		Debug.error("Access to plugin download denied.",ID)
+		RoseGarden.create_toast("Download failed (403)","Red")
+		NotificationManager.queue_notification(
+			"Plugin download failed",
+			"Access to plugin download denied.",
+			true,
+			null,
+			[],
+			0.0
+		)
+		plugin_download_failed.emit(plugin_id)
+		return ERR_FILE_NO_PERMISSION
+	elif code != 200:
+		Debug.error("Failed to download plugin. HTTP response code: "+str(code),ID)
+		RoseGarden.create_toast("Download failed ("+str(code)+")","Red")
+		NotificationManager.queue_notification(
+			"Plugin download failed",
+			"Failed to download plugin. HTTP response code: "+str(code),
+			true,
+			null,
+			[],
+			0.0
+		)
+		plugin_download_failed.emit(plugin_id)
+		return ERR_UNAVAILABLE
+
+	#Unzip the downloaded plugin.zip file into the user:// directory
+	Debug.log("Plugin "+plugin_id+" downloaded successfully. Installing...",ID)
+	var zip = ZIPReader.new()
+	var err = zip.open("user://temp_plugin.zip")
+	if err != OK:
+		Debug.error("Failed to open downloaded plugin zip file. Error code: "+error_string(err),ID)
+		RoseGarden.create_toast("Installation failed","Red")
+		NotificationManager.queue_notification(
+			"Plugin installation failed",
+			"Failed to open downloaded plugin zip file. Error code: "+error_string(err),
+			true,
+			null,
+			[],
+			0.0
+		)
+		plugin_download_failed.emit(plugin_id)
+		return ERR_CANT_ACQUIRE_RESOURCE
+	for path in zip.get_files():
+		var file_data = zip.read_file(path)
+		var dir_path = path.get_base_dir()
+		if not dir_path.is_empty():
+			DirAccess.make_dir_recursive_absolute("user://%s" % dir_path)
+		var output_file = FileAccess.open("user://%s" % path, FileAccess.WRITE)
+		if output_file == null:
+			Debug.error("Failed to write file: %s" % path,ID)
+			continue
+		output_file.store_buffer(file_data)
+		output_file.close()
+	zip.close()
+
+	#Remove the temporary plugin.zip file
+	var dir = DirAccess.open("user://")
+	if dir == null:
+		Debug.error("Failed to open user directory for cleanup.",ID)
+		NotificationManager.queue_notification(
+			"Plugin installation failed",
+			"Failed to open user directory for cleanup. Additional cleanup may be required.",
+			true,
+			null,
+			[],
+			0.0
+		)
+	err = dir.remove("temp_plugin.zip")
+	if err != OK:
+		Debug.error("Failed to delete temporary plugin zip file. Error code: "+error_string(err),ID)
+		NotificationManager.queue_notification(
+			"Plugin installation failed",
+			"Failed to open user directory for cleanup. Additional cleanup may be required.",
+			true,
+			null,
+			[],
+			0.0
+		)
+
+	# Check if the extracted plugin directory exists
+	var source_path = "user://%s" % get_plugin_name(plugin_id)
+	if not DirAccess.dir_exists_absolute(source_path):
+		Debug.error("Failed to locate extracted plugin directory after update, update failed",ID)
+		RoseGarden.create_toast("Download failed","Red")
+		NotificationManager.queue_notification(
+			"Plugin installation failed",
+			"Failed to locate extracted plugin directory after update, update failed",
+			true,
+			null,
+			[],
+			0.0
+		)
+		plugin_download_failed.emit(plugin_id)
+		return ERR_FILE_NOT_FOUND
+
+	#Move the extracted plugin directory to the user://plugins/ directory
+	if not DirAccess.dir_exists_absolute("user://plugins"):
+		DirAccess.make_dir_recursive_absolute("user://plugins")
+
+	var move_err = dir.rename(
+		ProjectSettings.globalize_path(source_path),
+		ProjectSettings.globalize_path("user://plugins/%s" % get_plugin_name(plugin_id))
+	)
+	if move_err != OK:
+		Debug.error("Failed to move downloaded plugin directory to plugins folder, download failed",ID)
+		RoseGarden.create_toast("Download Failed","Red")
+		NotificationManager.queue_notification(
+			"Plugin installation failed",
+			"Failed to move downloaded plugin directory to plugins folder, download failed",
+			true,
+			null,
+			[],
+			0.0
+		)
+		return ERR_FILE_CANT_WRITE
+
+	Debug.log("Plugin "+plugin_id+" installed successfully.",ID)
+	RoseGarden.create_toast("Plugin installed successfully","Green")
+	plugin_downloaded.emit(plugin_id)
+	return OK
+
+func refresh():
+	do_refresh.emit()

@@ -17,6 +17,7 @@ var _checked_option_key_held:bool = false
 var shift_keybinds_shown:bool = false
 var option_keybinds_shown:bool = false
 
+signal refreshed()
 
 func display_plugins():
 	if PluginManager.get_all_plugins().size() == 0:
@@ -240,6 +241,7 @@ func refresh(toast:bool = true) -> void:
 	display_plugins()
 	if toast:
 		RoseGarden.create_toast("Plugins Refreshed","Green",2.0)
+	refreshed.emit()
 
 func _on_folder_pressed() -> void:
 	OS.shell_show_in_file_manager(OS.get_user_data_dir()+"/plugins")

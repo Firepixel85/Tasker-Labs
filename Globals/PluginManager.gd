@@ -4,6 +4,7 @@ const ID = "core.plugin_manager"
 const trusted_developers = ["rosepen"]
 signal ready_to_load
 signal scanned_for_updates
+signal plugin_deleted(plugin_id:String)
 
 var _plugins = {}
 var _developer_plugins = {}
@@ -592,6 +593,7 @@ func update_plugin(plugin_id:String):
 	var body = JSON.parse_string(response[3].get_string_from_utf8())
 	if code == 404:
 		Debug.error("Plugin "+get_plugin_name(plugin_id)+" provided an invalid repository for version control, update check failed (404)",ID)
+		RoseGarden.create_toast("Failed to update: %s "%get_plugin_name(plugin_id),"Red")
 		return ERR_DOES_NOT_EXIST
 	elif  code == 403:
 		if JSON.parse_string(response[3].get_string_from_utf8())["message"].begins_with("API rate limit exceeded"):
@@ -728,6 +730,7 @@ func delete_plugin(plugin_id:String):
 		Debug.error("Failed to delete plugin %s, error code: "%plugin_name+error_string(err),ID)
 		return err
 	_plugins.erase(plugin_id)
+	plugin_deleted.emit(plugin_id)
 	Debug.log("Plugin %s deleted successfully"%plugin_name,ID)
 	return OK
 

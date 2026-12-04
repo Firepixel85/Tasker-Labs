@@ -55,6 +55,13 @@ func _ready():
 
 	if Settings.get_option_value("core.general/update_notify"):
 		Network.Updates.check_for_updates()
+	if Settings.option_exists("core.appearance/font"):
+		if Settings.get_option_value("core.appearance/font") == 0:
+			RoseGarden.set_custom_theme_path("res://AlloThemes")
+		elif Settings.get_option_value("core.appearance/font") == 1:
+			RoseGarden.set_custom_theme_path("res://CustomThemes")
+	else:
+		RoseGarden.set_custom_theme_path("res://AlloThemes")
 
 	#Add settings:
 
@@ -85,6 +92,8 @@ func _ready():
 		Settings.add_option("core.appearance","accent_color","res://Settings/CoreOptions/Appearance/AccentColor/CoreOption_AccentColor.tscn","Purple")
 	if !Settings.option_exists("core.appearance/more_animations"):
 		Settings.add_option("core.appearance","more_animations","res://Settings/CoreOptions/Appearance/MoreAnimations/CoreOption_MoreAnimations.tscn",false)
+	if !Settings.option_exists("core.appearance/font"):
+		Settings.add_option("core.appearance","font","res://Settings/CoreOptions/Appearance/Font/CoreOption_Font.tscn",0)
 
 	#Accessibility
 	if !Settings.category_exists("core.accessibility"):
@@ -256,6 +265,11 @@ func _settings_changed(option_path,new_value):
 		user_name.set_text(new_value)
 	if option_path == "core.general/performance_mode":
 		RoseGarden.Flags.change_flag("performance_mode",new_value)
+	if option_path == "core.appearance/font":
+		if new_value == 0:
+			RoseGarden.set_custom_theme_path("res://AlloThemes")
+		elif new_value == 1:
+			RoseGarden.set_custom_theme_path("res://CustomThemes")
 	if option_path == "core.developer/dev_tools":
 		for plugin_id in PluginManager.get_all_plugins():
 			if PluginManager.is_plugin_loaded(plugin_id) and PluginManager.is_developer_plugin(plugin_id):

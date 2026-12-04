@@ -11,6 +11,7 @@ extends  Control
 var selected_tab := "explore"
 
 var populated_store:bool = false
+
 func setup():
 	installed_view.refresh(false)
 	_resize_views()
@@ -26,14 +27,14 @@ func _resize_views():
 func _ready() -> void:
 	view_select.add_item("explore","Explore")
 	view_select.add_item("installed","Installed")
+	StoreManager.plugin_downloaded.connect(_refresh_installed_view)
+	PluginManager.plugin_deleted.connect(_refresh_installed_view)
+	installed_view.refreshed.connect(explore_view.refresh)
 	get_tree().root.size_changed.connect(_resize_views)
 
-#func _process(_delta:float) -> void:
-#	if PluginManager.get_all_plugins().size() == 0:
-#		view_scroll.set_deferred("scroll_horizontal", 0)
-#	else:
-#		view_scroll.set_deferred("scroll_horizontal", view_container.get_child(0).size.x+4)
-
+func _refresh_installed_view(_plugin_id):
+	installed_view.refresh(false)
+	
 func _on_close_pressed() -> void:
 	main_view.open_view("mainview")
 

@@ -168,7 +168,6 @@ func delete_plugin():
 		RoseGarden.create_toast("Failed to delete plugin","Red")
 		return
 	RoseGarden.create_toast("Plugin deleted succesfully","Green")
-	manager.refresh()
 
 func copy_id():
 	DisplayServer.clipboard_set(plugin_id)
