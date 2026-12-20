@@ -330,7 +330,6 @@ size_flags_vertical = 3
 focus_mode = 1
 
 [node name="Settings" type="HBoxContainer" parent="." unique_id=2021703880]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -498,6 +497,7 @@ script = ExtResource("19_h0v64")
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="Plugins" type="Control" parent="." unique_id=971450490]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

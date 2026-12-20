@@ -1,7 +1,7 @@
 extends Control
 
-@onready var toggle: RGToggle = $HBoxContainer/VBoxContainer/Toggle
-@onready var title: RGText = $HBoxContainer/RGText
+@onready var toggle: RGToggle = $VBoxContainer/HBoxContainer/VBoxContainer/Toggle
+@onready var title: RGText = $VBoxContainer/HBoxContainer/RGText
 
 signal value_changed(option_id,new_value)
 var first_value_set:bool = false

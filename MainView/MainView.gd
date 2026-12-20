@@ -355,3 +355,25 @@ func _open_plugins_folder():
 
 func _show_keybinds():
 	Popups.create_popup(load('res://MainView/HotkeyPopup.tscn'))
+
+
+##For absolutly no reason, below is an implementation of radix sort
+#func radix(a:Array):
+	#var max_dig = str(a[1]).length()
+	#for i in a:
+		#if str(i).length() > max_dig:
+			#max_dig = str(i).length()
+	#var b := []
+	#for i in range(1,max_dig+1):
+		#for j in range(0,9):
+			#for k in a.size():
+				#if _get_dig(a[k],i) == j:
+					#b.append(a[k])
+		#a = b
+		#b = []
+	#return a
+	#
+#func _get_dig(num:int,dig:int):
+	#if num > pow(10,dig-1):
+		#return int(str(num).split("")[str(num).length()-dig])
+	#return 0

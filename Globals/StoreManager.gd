@@ -6,6 +6,7 @@ var plugin_list:Dictionary = {}
 
 signal plugin_downloaded(plugin_id:String)
 signal plugin_download_failed(plugin_id:String)
+signal installing_plugin(Plugin_id:String)
 signal do_refresh()
 
 func _load_plugin_list():
@@ -30,6 +31,7 @@ func _load_plugin_list():
 		200:
 			plugin_list = body
 			Debug.log("Plugin list loaded successfully.",ID)
+			return OK
 		404:
 			Debug.error("Plugin list not found at URL: "+PLUGIN_LIST_URL,ID)
 			return ERR_FILE_NOT_FOUND
@@ -39,7 +41,6 @@ func _load_plugin_list():
 		_:
 			Debug.error("Failed to load plugin list. HTTP response code: "+str(code),ID)
 			return ERR_UNAVAILABLE
-	return OK
 
 func get_plugins_for_category(category:String) -> Array:
 	var list = []
@@ -116,6 +117,10 @@ func version_compatible(version:String):
 	return true
 
 func install_plugin(plugin_id:String):
+	if !plugin_list.keys().has(plugin_id):
+		Debug.warn("A process attempted to install a plugin that does not exist",ID)
+		return ERR_DOES_NOT_EXIST
+	installing_plugin.emit(plugin_id)
 	#Get plugin.zip file from store
 	var download_url = get_download_url(plugin_id)
 	if int(download_url) == ERR_UNAVAILABLE:

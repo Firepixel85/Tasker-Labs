@@ -1,0 +1,2 @@
+[b]Checkbox [/b]
+The Checkbox component is a versatile UI element that can be used to allow users to select or deselect an option. It has a text property that you can set to display the checkbox's label. The Checkbox component also supports various states, such as normal, hovered, and pressed, allowing you to provide visual feedback to users when they interact with it.

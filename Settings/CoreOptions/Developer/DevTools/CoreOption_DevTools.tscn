@@ -2,39 +2,92 @@
 
 [ext_resource type="Script" uid="uid://17kkscobsdoe" path="res://Settings/CoreOptions/Developer/DevTools/CoreOption_DevTools.gd" id="1_wcntv"]
 [ext_resource type="PackedScene" uid="uid://cmdymajcng2jt" path="res://addons/RoseGarden/components/Text/RGText.tscn" id="2_gexop"]
+[ext_resource type="Texture2D" uid="uid://dojxelk4bxk2w" path="res://Settings/Danger.svg" id="2_hu5au"]
+[ext_resource type="Texture2D" uid="uid://5ug1a8qpht01" path="res://Icons/Warning.svg" id="3_0cy2v"]
 [ext_resource type="PackedScene" uid="uid://cw8a3ogvdskiq" path="res://addons/RoseGarden/components/Toggle/RGToggle.tscn" id="3_s1jvs"]
 
 [node name="ToggleOption" type="Control" unique_id=506169743]
-custom_minimum_size = Vector2(0, 60)
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
 script = ExtResource("1_wcntv")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=872462836]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1735151033]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 24
 
-[node name="RGText" parent="HBoxContainer" unique_id=85953319 instance=ExtResource("2_gexop")]
-custom_minimum_size = Vector2(234, 29)
+[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer" unique_id=622854448]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-text = "Enable developer tools"
+texture = ExtResource("2_hu5au")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/NinePatchRect" unique_id=1826706882]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/NinePatchRect/MarginContainer" unique_id=242177278]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/NinePatchRect/MarginContainer/HBoxContainer" unique_id=1605026227]
+modulate = Color(0.90588236, 0.2784314, 0.2784314, 1)
+layout_mode = 2
+texture = ExtResource("3_0cy2v")
+stretch_mode = 3
+
+[node name="RGText" parent="VBoxContainer/NinePatchRect/MarginContainer/HBoxContainer" unique_id=85953319 instance=ExtResource("2_gexop")]
+custom_minimum_size = Vector2(84, 34)
+layout_mode = 2
+text = "Danger"
+color = "Custom"
+custom_color = Color(0.90588236, 0.2784314, 0.2784314, 1)
 vertical_alignment = "Center"
 
-[node name="Control" type="Control" parent="HBoxContainer" unique_id=1827030005]
+[node name="Control" type="Control" parent="VBoxContainer/NinePatchRect/MarginContainer/HBoxContainer" unique_id=1998995480]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+
+[node name="RGText2" parent="VBoxContainer/NinePatchRect/MarginContainer/HBoxContainer" unique_id=748331944 instance=ExtResource("2_gexop")]
+custom_minimum_size = Vector2(1131, 28)
+layout_mode = 2
+text = "These settings are only meant to be used by app/plugin developers, only toggle them if you know what you are doing."
+font_size = "Secondary"
+vertical_alignment = "Center"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=872462836]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RGText" parent="VBoxContainer/HBoxContainer" unique_id=257291994 instance=ExtResource("2_gexop")]
+custom_minimum_size = Vector2(263, 34)
+layout_mode = 2
+text = "Enable developer tools"
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1827030005]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1277136273]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1277136273]
 layout_mode = 2
 alignment = 1
 
-[node name="Toggle" parent="HBoxContainer/VBoxContainer" unique_id=1372621177 instance=ExtResource("3_s1jvs")]
+[node name="Toggle" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1372621177 instance=ExtResource("3_s1jvs")]
 layout_mode = 2
 
-[connection signal="toggled" from="HBoxContainer/VBoxContainer/Toggle" to="." method="_on_toggled"]
+[connection signal="toggled" from="VBoxContainer/HBoxContainer/VBoxContainer/Toggle" to="." method="_on_toggled"]

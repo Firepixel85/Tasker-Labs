@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dpydxenu3m671"]
+
+[ext_resource type="Script" uid="uid://buxr431avo7il" path="res://addons/RoseGarden/components/Checkbox/RGCheckbox.gd" id="1_ws1ik"]
+[ext_resource type="Texture2D" uid="uid://dfns675kn7hmw" path="res://addons/RoseGarden/components/Checkbox/Unselected.svg" id="2_onjms"]
+[ext_resource type="PackedScene" uid="uid://cmdymajcng2jt" path="res://addons/RoseGarden/components/Text/RGText.tscn" id="3_khd86"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_46yq2"]
+
+[node name="RGCheckbox" type="Control" unique_id=1000417225]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 78.0
+offset_bottom = 40.0
+script = ExtResource("1_ws1ik")
+
+[node name="Container" type="HBoxContainer" parent="." unique_id=415650332]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 16
+
+[node name="Checkbox" type="TextureRect" parent="Container" unique_id=558647770]
+layout_mode = 2
+texture = ExtResource("2_onjms")
+stretch_mode = 5
+
+[node name="Text" parent="Container" unique_id=85953319 instance=ExtResource("3_khd86")]
+custom_minimum_size = Vector2(42, 28)
+layout_mode = 2
+font_size = "Secondary"
+color = "Secondary"
+vertical_alignment = "Center"
+
+[node name="Button" type="Button" parent="." unique_id=2049523944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_46yq2")
+flat = true
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
