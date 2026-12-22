@@ -84,6 +84,13 @@ func get_plugin_author(plugin_id:String) -> String:
 
 	return plugin_list[plugin_id]["author"]
 
+func get_plugin_repo(plugin_id:String) -> String:
+	if !plugin_list.has(plugin_id):
+		Debug.warn("A process attempted to get the repo of a plugin that does not exist in the plugin list. Plugin ID: "+plugin_id,ID)
+		return ""
+
+	return plugin_list[plugin_id]["repo"]
+
 func get_download_url(plugin_id:String):
 	if !plugin_list.has(plugin_id):
 		Debug.warn("A process attempted to get the download URL of a plugin that does not exist in the plugin list. Plugin ID: "+plugin_id,ID)

@@ -2,14 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://cpa268pl5g27a" path="res://addons/RoseGarden/components/Container/RGContainer.tscn" id="1_pgncf"]
 [ext_resource type="Script" uid="uid://rcannxlts5wa" path="res://PluginView/InstallPluginPopup.gd" id="1_tslei"]
-[ext_resource type="Script" uid="uid://mxwwf4er7372" path="res://addons/RoseGarden/components/Container/RGContainer.gd" id="2_fahlj"]
 [ext_resource type="PackedScene" uid="uid://cmdymajcng2jt" path="res://addons/RoseGarden/components/Text/RGText.tscn" id="3_tslei"]
-[ext_resource type="Script" uid="uid://cqjtjy1gogp1l" path="res://addons/RoseGarden/components/Text/RGText.gd" id="4_mctdx"]
 [ext_resource type="Theme" uid="uid://bbcft6j3by8vr" path="res://AlloThemes/Secondary.tres" id="5_fwq1y"]
 [ext_resource type="FontVariation" uid="uid://brym6jgr075qi" path="res://AlloThemes/fonts/Regular.tres" id="6_fahlj"]
 [ext_resource type="FontVariation" uid="uid://b5seyl35jx6v7" path="res://AlloThemes/fonts/Medium.tres" id="8_3job3"]
 [ext_resource type="PackedScene" uid="uid://bb73lbvti8wp6" path="res://addons/RoseGarden/components/Button/RGButton.tscn" id="9_k0ucl"]
-[ext_resource type="Script" uid="uid://26r68w8cvdt6" path="res://addons/RoseGarden/components/Button/RGButton.gd" id="10_gkj01"]
 
 [node name="Control" type="Control" unique_id=1528969339]
 custom_minimum_size = Vector2(480, 402)
@@ -17,16 +14,13 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_tslei")
 
-[node name="RGContainer" type="Control" parent="." unique_id=535912435 instance=ExtResource("1_pgncf")]
+[node name="RGContainer" parent="." unique_id=535912435 instance=ExtResource("1_pgncf")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-focus_mode = 1
-script = ExtResource("2_fahlj")
+offset_right = 0.0
+offset_bottom = 0.0
 padding = "16"
 margin_number = 18
 
@@ -46,11 +40,9 @@ theme_override_constants/margin_bottom = 18
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="RGText" type="Control" parent="MarginContainer/VBoxContainer" unique_id=85953319 instance=ExtResource("3_tslei")]
+[node name="RGText" parent="MarginContainer/VBoxContainer" unique_id=85953319 instance=ExtResource("3_tslei")]
 custom_minimum_size = Vector2(160, 34)
 layout_mode = 2
-focus_mode = 1
-script = ExtResource("4_mctdx")
 text = "Install Plugin?"
 horizontal_alignment = "Center"
 
@@ -91,30 +83,24 @@ fit_content = true
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Cancel" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1426858299 instance=ExtResource("9_k0ucl")]
+[node name="Cancel" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1426858299 instance=ExtResource("9_k0ucl")]
 custom_minimum_size = Vector2(141, 60)
 layout_mode = 2
 size_flags_horizontal = 3
-focus_mode = 2
-script = ExtResource("10_gkj01")
 text = "Don't Install"
 margins = 12
 show_tooltip = true
 tooltip_display_text = "Cancel Install"
-metadata/_edit_use_anchors_ = true
 
-[node name="Install" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=780542401 instance=ExtResource("9_k0ucl")]
+[node name="Install" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=780542401 instance=ExtResource("9_k0ucl")]
 custom_minimum_size = Vector2(159, 60)
 layout_mode = 2
 size_flags_horizontal = 3
-focus_mode = 2
-script = ExtResource("10_gkj01")
 color = "Purple"
 text = "Trust & Install"
 margins = 12
 show_tooltip = true
 tooltip_display_text = "Install Plugin"
-metadata/_edit_use_anchors_ = true
 
 [connection signal="meta_clicked" from="MarginContainer/VBoxContainer/Text" to="." method="_on_rich_text_label_meta_clicked"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Cancel" to="." method="_on_cancel_pressed"]

@@ -90,10 +90,10 @@ func _ready():
 		Settings.add_category("Appearance","res://Icons/Palette.svg","core.appearance")
 	if !Settings.option_exists("core.appearance/accent_color"):
 		Settings.add_option("core.appearance","accent_color","res://Settings/CoreOptions/Appearance/AccentColor/CoreOption_AccentColor.tscn","Purple")
-	if !Settings.option_exists("core.appearance/more_animations"):
-		Settings.add_option("core.appearance","more_animations","res://Settings/CoreOptions/Appearance/MoreAnimations/CoreOption_MoreAnimations.tscn",false)
 	if !Settings.option_exists("core.appearance/font"):
 		Settings.add_option("core.appearance","font","res://Settings/CoreOptions/Appearance/Font/CoreOption_Font.tscn",0)
+	if !Settings.option_exists("core.appearance/more_animations"):
+		Settings.add_option("core.appearance","more_animations","res://Settings/CoreOptions/Appearance/MoreAnimations/CoreOption_MoreAnimations.tscn",false)
 
 	#Accessibility
 	if !Settings.category_exists("core.accessibility"):

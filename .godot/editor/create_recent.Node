@@ -1,7 +1,7 @@
-HBoxContainer
 Control
-VBoxContainer
+HBoxContainer
 RichTextLabel
+VBoxContainer
 MarginContainer
 Button
 TextureRect

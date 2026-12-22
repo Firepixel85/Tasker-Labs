@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://d3cgrycktsgj5"]
+
+[ext_resource type="PackedScene" uid="uid://cpa268pl5g27a" path="res://addons/RoseGarden/components/Container/RGContainer.tscn" id="1_4xcwj"]
+[ext_resource type="Script" uid="uid://kq1itwfo2bmy" path="res://PluginView/PluginInfoPopup.gd" id="1_ego8s"]
+[ext_resource type="PackedScene" uid="uid://bb73lbvti8wp6" path="res://addons/RoseGarden/components/Button/RGButton.tscn" id="3_773l0"]
+[ext_resource type="Texture2D" uid="uid://c51b7eau5dndo" path="res://Icons/X.svg" id="5_n45jq"]
+[ext_resource type="PackedScene" uid="uid://cmdymajcng2jt" path="res://addons/RoseGarden/components/Text/RGText.tscn" id="6_vx08v"]
+[ext_resource type="Theme" uid="uid://bbcft6j3by8vr" path="res://AlloThemes/Secondary.tres" id="9_ije88"]
+[ext_resource type="FontVariation" uid="uid://brym6jgr075qi" path="res://AlloThemes/fonts/Regular.tres" id="10_n45jq"]
+
+[node name="Control" type="Control" unique_id=2097885241]
+custom_minimum_size = Vector2(520, 524)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 520.0
+offset_bottom = 524.0
+script = ExtResource("1_ego8s")
+
+[node name="RGContainer" parent="." unique_id=535912435 instance=ExtResource("1_4xcwj")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+padding = "16"
+margin_number = 18
+
+[node name="MarginContainer" type="MarginContainer" parent="RGContainer" unique_id=2008491816]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RGContainer/MarginContainer" unique_id=1427097903]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=477407035]
+layout_mode = 2
+
+[node name="Close" parent="RGContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1426858299 instance=ExtResource("3_773l0")]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = ""
+icon = ExtResource("5_n45jq")
+
+[node name="RGText" parent="RGContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=85953319 instance=ExtResource("6_vx08v")]
+custom_minimum_size = Vector2(124, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Plugin Info"
+horizontal_alignment = "Center"
+vertical_alignment = "Center"
+
+[node name="Control" type="Control" parent="RGContainer/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1977249674]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=1868288034]
+layout_mode = 2
+
+[node name="Name" type="RichTextLabel" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=955814161]
+layout_mode = 2
+theme = ExtResource("9_ije88")
+theme_override_fonts/normal_font = ExtResource("10_n45jq")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[color=acacac]Name: [color=f5f5f5]"
+fit_content = true
+
+[node name="Author" type="RichTextLabel" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=1361941971]
+layout_mode = 2
+theme = ExtResource("9_ije88")
+theme_override_fonts/normal_font = ExtResource("10_n45jq")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[color=acacac]Author: [color=f5f5f5]"
+fit_content = true
+
+[node name="Version" type="RichTextLabel" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=445551358]
+visible = false
+layout_mode = 2
+theme = ExtResource("9_ije88")
+theme_override_fonts/normal_font = ExtResource("10_n45jq")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[color=acacac]Version: [color=f5f5f5]"
+fit_content = true
+
+[node name="Category" type="RichTextLabel" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=498957860]
+layout_mode = 2
+theme = ExtResource("9_ije88")
+theme_override_fonts/normal_font = ExtResource("10_n45jq")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[color=acacac]Category: [color=f5f5f5]"
+fit_content = true
+
+[node name="Description" type="RichTextLabel" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=374026130]
+layout_mode = 2
+theme = ExtResource("9_ije88")
+theme_override_fonts/normal_font = ExtResource("10_n45jq")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[color=acacac]Description: [color=f5f5f5]"
+fit_content = true
+
+[node name="Spacer2" type="Control" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=1417384394]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=663497247]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Source" parent="RGContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1828355723 instance=ExtResource("3_773l0")]
+custom_minimum_size = Vector2(118, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "View Source"
+margins = 0
+
+[node name="Versions" parent="RGContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=235968826 instance=ExtResource("3_773l0")]
+custom_minimum_size = Vector2(124, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "View Version"
+margins = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="RGContainer/MarginContainer/VBoxContainer" unique_id=743692821]
+layout_mode = 2
+
+[node name="Install" parent="RGContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1699824737 instance=ExtResource("3_773l0")]
+custom_minimum_size = Vector2(188, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+color = "Purple"
+text = "Install"
+
+[connection signal="pressed" from="RGContainer/MarginContainer/VBoxContainer/HBoxContainer3/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="RGContainer/MarginContainer/VBoxContainer/HBoxContainer/Source" to="." method="_on_source_pressed"]
+[connection signal="pressed" from="RGContainer/MarginContainer/VBoxContainer/HBoxContainer/Versions" to="." method="_on_versions_pressed"]
+[connection signal="pressed" from="RGContainer/MarginContainer/VBoxContainer/HBoxContainer2/Install" to="." method="_on_install_pressed"]

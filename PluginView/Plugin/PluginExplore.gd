@@ -79,7 +79,9 @@ func _on_info_button_up() -> void:
 	info.modulate = Color("ffffffff")
 
 func _on_info_pressed() -> void:
-	pass # Replace with function body.
+	Popups.create_popup(load("res://PluginView/PluginInfoPopup.tscn"))
+	await Popups.popup_created
+	Popups.get_popup().setup(id)
 
 
 func _on_install_hovered() -> void:
