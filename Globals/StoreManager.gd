@@ -29,6 +29,8 @@ func _load_plugin_list():
 	var body = JSON.parse_string(response[3].get_string_from_utf8())
 	match code:
 		200:
+			#Debug.error("Fuck an oppsie happened no list for you ;P") #Network error simulator
+			#return ERR_PRINTER_ON_FIRE
 			plugin_list = body
 			Debug.log("Plugin list loaded successfully.",ID)
 			return OK

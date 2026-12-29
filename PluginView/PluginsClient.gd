@@ -15,6 +15,7 @@ var populated_store:bool = false
 func setup():
 	installed_view.refresh(false)
 	_resize_views()
+	_on_view_selected(selected_tab)
 	if !populated_store:
 		explore_view.setup()
 		populated_store = true
@@ -23,6 +24,9 @@ func _resize_views():
 	await get_tree().process_frame
 	for child in view_container.get_children():
 		child.custom_minimum_size.x = view_scroll.size.x
+		child.size.x = view_scroll.size.x
+	if selected_tab == "installed":
+		view_scroll.scroll_horizontal = view_container.get_child(1).position.x
 
 func _ready() -> void:
 	view_select.add_item("explore","Explore")
@@ -37,8 +41,6 @@ func _refresh_installed_view(_plugin_id):
 	
 func _on_close_pressed() -> void:
 	main_view.open_view("mainview")
-
-
 
 func _on_view_selected(tab_name: String) -> void:
 	if tab_name == selected_tab:

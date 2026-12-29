@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://46s1hg3pjhsy"
-path="res://.godot/imported/Coming Soon.svg-39494df3a7f1aa3deb24034af5657ab3.ctex"
+uid="uid://nc62n0hysgiu"
+path="res://.godot/imported/GlobeX.svg-8b9790e8295cb5272bfc28190b3175f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PluginView/Coming Soon.svg"
-dest_files=["res://.godot/imported/Coming Soon.svg-39494df3a7f1aa3deb24034af5657ab3.ctex"]
+source_file="res://PluginView/GlobeX.svg"
+dest_files=["res://.godot/imported/GlobeX.svg-8b9790e8295cb5272bfc28190b3175f0.ctex"]
 
 [params]
 

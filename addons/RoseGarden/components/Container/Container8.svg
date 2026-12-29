@@ -1,3 +1,7 @@
 <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="1" y="1" width="54" height="54" rx="27" fill="#1D1D1D" stroke="#414141" stroke-width="2"/>
+<path d="M0 28C0 12.536 12.536 0 28 0V0C43.464 0 56 12.536 56 28V28C56 43.464 43.464 56 28 56V56C12.536 56 0 43.464 0 28V28Z" fill="#1D1D1D"/>
+<mask id="stroke0_469_1581" fill="white">
+<path d="M0 28C0 12.536 12.536 0 28 0V0C43.464 0 56 12.536 56 28V28C56 43.464 43.464 56 28 56V56C12.536 56 0 43.464 0 28V28Z"/>
+</mask>
+<path d="M28 56V56C43.464 56 56 43.464 56 28V28C56 12.536 43.464 0 28 0V0C12.536 0 0 12.536 0 28V28C0 43.464 12.536 56 28 56Z" stroke-width="4" stroke="#414141" mask="url(#stroke0_469_1581)"/>
 </svg>

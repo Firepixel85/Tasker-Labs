@@ -20,7 +20,7 @@ func setup(new_id:String):
 	display_name.set_text(StoreManager.get_plugin_name(id))
 	description.set_text(StoreManager.get_plugin_description(id))
 	author.set_text(StoreManager.get_plugin_author(id))
-	icon.texture = ImageTexture.create_from_image(Image.load_from_file(Icons.get_icon_path(StoreManager.get_plugin_icon(id))))
+	icon.texture = load("res://Icons/"+StoreManager.get_plugin_icon(id)+".svg")
 	if int(StoreManager.get_download_url(id)) == ERR_UNAVAILABLE:
 		install.disabled = true
 		install.set_color("Purple")
@@ -37,7 +37,6 @@ func setup(new_id:String):
 		install.set_color("Purple")
 		install.tooltip_display_text = "Install "+StoreManager.get_plugin_name(id)+" from the store."
 
-
 func _on_install_pressed() -> void:
 	if PluginManager.is_plugin_available(id):
 		var popup = TSKPopup.new()
@@ -46,7 +45,7 @@ func _on_install_pressed() -> void:
 		popup.set_description("Deleting this plugin is a permenant action that will also delete all data associated with this plugin. Are you sure?")
 		popup.description_alignment = TSKPopup.ALIGNMENT_CENTER
 		popup.set_type(TSKPopup.DOUBLE_ACTION)
-		popup.add_action(empty,"Cancel",[],"Gray")
+		popup.add_action(func empty():pass,"Cancel",[],"Gray")
 		popup.add_action(_deletion_confirmed,"Uninstall",[],"Red")
 		popup.hide_close_button()
 		Popups.create_prefab_popup(popup)
@@ -54,9 +53,6 @@ func _on_install_pressed() -> void:
 		Popups.create_popup(load("res://PluginView/InstallPluginPopup.tscn"))
 		await Popups.popup_created
 		Popups.get_popup().setup(StoreManager.get_plugin_name(id),StoreManager.get_plugin_author(id),id)
-
-func empty(): #Truly funny how many of these there are
-	pass
 
 func _deletion_confirmed():
 	var err = PluginManager.delete_plugin(id)

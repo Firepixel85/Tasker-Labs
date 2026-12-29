@@ -4,6 +4,7 @@ extends Control
 @onready var time_management: VBoxContainer = $"SmoothScrollContainer/VBoxContainer/Time Management"
 @onready var qol: VBoxContainer = $SmoothScrollContainer/VBoxContainer/QOL
 @onready var misc: VBoxContainer = $SmoothScrollContainer/VBoxContainer/Misc
+@onready var no_plugins: CenterContainer = $SmoothScrollContainer/VBoxContainer/NoPlugins
 
 @onready var categories := {
 	"task_management" = task_management,
@@ -22,6 +23,8 @@ func setup():
 			categories[category].show()
 			for plugin in list:
 				categories[category].add_plugin(plugin)
+	if StoreManager.plugin_list == {}:
+		no_plugins.show()
 
 func refresh():
 	for category in categories.keys():

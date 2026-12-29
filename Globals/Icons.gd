@@ -1,6 +1,7 @@
 extends Node
 
 const ID = "core.icons"
+
 const HOME = preload("res://Icons/Home.svg")
 const CHECKBOOK = preload("res://Icons/CheckBook.svg")
 const CHECKLIST = preload("res://Icons/Checklist.svg")
@@ -59,8 +60,9 @@ const SNOWFLAKE = preload("res://Icons/Snowflake.svg")
 const COMMAND = preload("res://Icons/Command.svg")
 
 func get_icon_path(icon:String) -> String:
-	var path = "res://Icons/"+icon+".svg"
-	if !ResourceLoader.exists(path):
-		Debug.warn("A process attempted to get the path of an icon that does not exist, check the icon name and try again. Icon Name: "+icon,ID)
-		return ""
-	return path
+	#var path = "res://Icons/"+icon+".svg"
+	#if !ResourceLoader.exists(path):
+		#Debug.warn("A process attempted to get the path of an icon that does not exist, icon: "+icon,ID)
+		#return "a"
+	#return path+"aa"
+	return "res://Icons/Bell.svg"

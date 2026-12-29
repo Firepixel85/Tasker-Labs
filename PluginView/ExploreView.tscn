@@ -1,19 +1,9 @@
 [gd_scene format=3 uid="uid://jtvoo5jjc3tw"]
 
 [ext_resource type="Script" uid="uid://btjiid8lcfkvt" path="res://PluginView/PluginStore.gd" id="1_b47fu"]
-[ext_resource type="Script" uid="uid://bgqglerkcylxx" path="res://addons/SmoothScroll/smooth_scroll_container.gd" id="1_u1j6t"]
-[ext_resource type="Script" uid="uid://b7h0k2h2qwlqv" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="2_wqxkm"]
 [ext_resource type="PackedScene" uid="uid://cmdymajcng2jt" path="res://addons/RoseGarden/components/Text/RGText.tscn" id="3_n4n60"]
 [ext_resource type="Script" uid="uid://42q26kkk8xi3" path="res://PluginView/Category.gd" id="4_s3a17"]
-
-[sub_resource type="Resource" id="Resource_b47fu"]
-script = ExtResource("2_wqxkm")
-friction = 6.0
-minimum_velocity = 6.0
-rebound_strength = 14.0
-
-[sub_resource type="Resource" id="Resource_s3a17"]
-script = ExtResource("2_wqxkm")
+[ext_resource type="Texture2D" uid="uid://nc62n0hysgiu" path="res://PluginView/GlobeX.svg" id="6_d4w08"]
 
 [node name="ExploreView" type="Control" unique_id=951042587]
 layout_mode = 3
@@ -24,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b47fu")
 
-[node name="SmoothScrollContainer" type="ScrollContainer" parent="." unique_id=1868594672]
+[node name="SmoothScrollContainer" type="ScrollContainer" parent="." unique_id=1246316598]
 z_index = 10
 layout_mode = 1
 anchors_preset = 15
@@ -33,11 +23,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
-script = ExtResource("1_u1j6t")
-speed = 1300.0
-wheel_scroll_damper = SubResource("Resource_b47fu")
-dragging_scroll_damper = SubResource("Resource_s3a17")
-metadata/_custom_type_script = "uid://bgqglerkcylxx"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SmoothScrollContainer" unique_id=36103565]
 layout_mode = 2
@@ -128,4 +113,65 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="NoPlugins" type="CenterContainer" parent="SmoothScrollContainer/VBoxContainer" unique_id=678288145]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SmoothScrollContainer/VBoxContainer/NoPlugins" unique_id=452096766]
+layout_mode = 2
+theme_override_constants/separation = -4
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="TextureRect" type="TextureRect" parent="SmoothScrollContainer/VBoxContainer/NoPlugins/VBoxContainer" unique_id=830107349]
+layout_mode = 2
+texture = ExtResource("6_d4w08")
+stretch_mode = 3
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Spacer" type="Control" parent="SmoothScrollContainer/VBoxContainer/NoPlugins/VBoxContainer" unique_id=198334705]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="RGText" parent="SmoothScrollContainer/VBoxContainer/NoPlugins/VBoxContainer" unique_id=948386514 instance=ExtResource("3_n4n60")]
+custom_minimum_size = Vector2(408, 45)
+layout_mode = 2
+mouse_filter = 1
+text = "Couldn't Load Plugin Store"
+font_size = "Large"
+horizontal_alignment = "Center"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Spacer2" type="Control" parent="SmoothScrollContainer/VBoxContainer/NoPlugins/VBoxContainer" unique_id=1395709380]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="RGText2" parent="SmoothScrollContainer/VBoxContainer/NoPlugins/VBoxContainer" unique_id=894127818 instance=ExtResource("3_n4n60")]
+custom_minimum_size = Vector2(623, 34)
+layout_mode = 2
+mouse_filter = 1
+text = "An error occurred while trying to load the plugin store"
+color = "Secondary"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="RGText3" parent="SmoothScrollContainer/VBoxContainer/NoPlugins/VBoxContainer" unique_id=674767480 instance=ExtResource("3_n4n60")]
+custom_minimum_size = Vector2(579, 34)
+layout_mode = 2
+mouse_filter = 1
+text = "Please check your connection and restart the app."
+color = "Secondary"
+horizontal_alignment = "Center"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Spacer3" type="Control" parent="SmoothScrollContainer/VBoxContainer/NoPlugins/VBoxContainer" unique_id=1924104591]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
