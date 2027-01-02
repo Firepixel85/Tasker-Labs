@@ -33,7 +33,7 @@ As Tasker is still in development, we have not yet created comprehensive documen
 Tasker is built with developers in mind, and we want to make it as easy as possible for you to contribute and create plugins. We are currently working on creating the needed documentation and resources to help you get started with plugin development. Rest assured, on release, Tasker 2.0 will be a developer-friendly platform with plenty of resources and an easy to use plugin API to help you create the amazing plugins that power Tasker.
 
 ### Screenshots
-<img width="1248" height="870" alt="Screenshot 2026-07-30 at 9 56 35 PM" src="https://github.com/user-attachments/assets/0d72c042-3528-4eb3-9143-8905b95366ee" />
+<img width="1248" height="870" alt="Screenshot 2026-11-15 at 1 02 46 PM" src="https://github.com/user-attachments/assets/e97b4953-b087-46b3-824c-ef620eaad1ea" />
 <img width="1248" height="870" alt="Screenshot 2026-07-30 at 9 57 19 PM" src="https://github.com/user-attachments/assets/a30265a5-04c5-4037-b1b9-62115d49b9ae" />
 <img width="1248" height="870" alt="Screenshot 2026-07-30 at 10 00 02 PM" src="https://github.com/user-attachments/assets/30c31216-9692-4bd1-a5db-1ddaf0c826e1" />
 
